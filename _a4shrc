@@ -1,0 +1,29 @@
+echo VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+:version
+:xtime -s
+:pid
+pwd
+# mapping shell builtin commads
+:alias alias=':alias'
+alias bg=':bg'
+alias cd=':cd'
+alias exec=':exec'
+alias exit=':exit'
+alias export=':export'
+alias help=':help'
+alias set=':set'
+alias source=':source'
+alias type=':type'
+alias unalias=':unalias'
+alias unset=':unset'
+# popular aliases
+alias egrep='egrep --color=auto'
+alias fgrep='fgrep --color=auto'
+alias gitk='/home/user/src/oss/git/gitk-git/gitk  --all'
+alias gitlog='git log --pretty=format:"%H (%ai) %s"'
+alias grep='grep --color=auto'
+alias l='ls -CF'
+alias la='ls -A'
+alias ll='ls -alF'
+alias ls='ls --color="auto"'
+echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA

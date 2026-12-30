@@ -1,0 +1,28 @@
+#!/usr/bin/bash
+
+CMD_UNZIP=/usr/bin/unzip
+
+fn_unzip() {
+    local pathname=$1
+    local fullpath="$(readlink -f "${pathname}")"
+    local destdir=$2
+    local filename="${pathname##*/}"
+    local basedir=$(dirname ${pathname})
+    local stemname="${filename%.zip}"
+    [ "${destdir}" == "" ] && destdir="./${stemname}/"
+
+    #echo pathname=${pathname}
+    #echo fullpath=${fullpath}
+    #echo filename=${filename}
+    #echo basedir=${basedir}
+    #echo stemname=${stemname}
+    echo ${destdir}
+
+    if [ -d "${destdir}" ]; then
+        rm -rf ${destdir}
+    fi
+    mkdir -p ${destdir}
+    ${CMD_UNZIP} ${fullpath} -d ${destdir} > /dev/null
+}
+
+# fn_unzip ./././antlr4-cpp-runtime-4.13.2-source.zip ./././tmp2

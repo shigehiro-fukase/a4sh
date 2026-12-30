@@ -1,0 +1,28 @@
+#!/usr/bin/bash
+
+CMD_TAR=/usr/bin/tar
+
+fn_untar() {
+    local pathname=$1
+    local fullpath="$(readlink -f "${pathname}")"
+    local destdir=$2
+    local filename="${pathname##*/}"
+    local basedir=$(dirname ${pathname})
+    local stemname="${filename%.tar.*}"
+    [ "${destdir}" == "" ] && destdir="./${stemname}/"
+
+    #echo pathname=${pathname}
+    #echo fullpath=${fullpath}
+    #echo filename=${filename}
+    #echo basedir=${basedir}
+    #echo stemname=${stemname}
+    echo ${destdir}
+
+    if [ -d "${destdir}" ]; then
+        rm -rf ${destdir}
+    fi
+    mkdir -p ${destdir}
+    (cd "${destdir}"; "${CMD_TAR}" xf "${fullpath}" --strip-components=1 --show-transformed-names)
+}
+
+# fn_untar ./file-v1.2.3.456-source.tar.bz2 .
