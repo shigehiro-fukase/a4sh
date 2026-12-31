@@ -23,7 +23,7 @@ public:
 
     virtual std::any visitCmdComplete(a4shParser::CmdCompleteContext *context) = 0;
 
-    virtual std::any visitLine(a4shParser::LineContext *context) = 0;
+    virtual std::any visitCmdLine(a4shParser::CmdLineContext *context) = 0;
 
     virtual std::any visitKeyword(a4shParser::KeywordContext *context) = 0;
 
@@ -44,24 +44,6 @@ public:
     virtual std::any visitListAndOr(a4shParser::ListAndOrContext *context) = 0;
 
     virtual std::any visitCommand(a4shParser::CommandContext *context) = 0;
-
-    virtual std::any visitWord(a4shParser::WordContext *context) = 0;
-
-    virtual std::any visitWordPart(a4shParser::WordPartContext *context) = 0;
-
-    virtual std::any visitExpandParam(a4shParser::ExpandParamContext *context) = 0;
-
-    virtual std::any visitParamItem(a4shParser::ParamItemContext *context) = 0;
-
-    virtual std::any visitCommandSubstitution(a4shParser::CommandSubstitutionContext *context) = 0;
-
-    virtual std::any visitSubstCommand(a4shParser::SubstCommandContext *context) = 0;
-
-    virtual std::any visitExpandArith(a4shParser::ExpandArithContext *context) = 0;
-
-    virtual std::any visitTokenArith(a4shParser::TokenArithContext *context) = 0;
-
-    virtual std::any visitAssignment(a4shParser::AssignmentContext *context) = 0;
 
     virtual std::any visitItem(a4shParser::ItemContext *context) = 0;
 
@@ -101,14 +83,6 @@ public:
 
     virtual std::any visitStringSq(a4shParser::StringSqContext *context) = 0;
 
-    virtual std::any visitStringDq(a4shParser::StringDqContext *context) = 0;
-
-    virtual std::any visitDqVarEx(a4shParser::DqVarExContext *context) = 0;
-
-    virtual std::any visitDqStrChunk(a4shParser::DqStrChunkContext *context) = 0;
-
-    virtual std::any visitDqEscape(a4shParser::DqEscapeContext *context) = 0;
-
     virtual std::any visitVeSimple(a4shParser::VeSimpleContext *context) = 0;
 
     virtual std::any visitVeBraced(a4shParser::VeBracedContext *context) = 0;
@@ -145,11 +119,25 @@ public:
 
     virtual std::any visitStmtLoopCtrl(a4shParser::StmtLoopCtrlContext *context) = 0;
 
-    virtual std::any visitStmtBreak(a4shParser::StmtBreakContext *context) = 0;
+    virtual std::any visitAssignment(a4shParser::AssignmentContext *context) = 0;
+
+    virtual std::any visitWord(a4shParser::WordContext *context) = 0;
+
+    virtual std::any visitWordPart(a4shParser::WordPartContext *context) = 0;
+
+    virtual std::any visitStringDq(a4shParser::StringDqContext *context) = 0;
+
+    virtual std::any visitExpandParam(a4shParser::ExpandParamContext *context) = 0;
+
+    virtual std::any visitParamItem(a4shParser::ParamItemContext *context) = 0;
+
+    virtual std::any visitSubstCommand(a4shParser::SubstCommandContext *context) = 0;
+
+    virtual std::any visitExpandArith(a4shParser::ExpandArithContext *context) = 0;
+
+    virtual std::any visitTokenArith(a4shParser::TokenArithContext *context) = 0;
 
     virtual std::any visitStmtPrint(a4shParser::StmtPrintContext *context) = 0;
-
-    virtual std::any visitSubShell(a4shParser::SubShellContext *context) = 0;
 
     virtual std::any visitBlank(a4shParser::BlankContext *context) = 0;
 

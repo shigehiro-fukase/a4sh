@@ -550,6 +550,7 @@ public:
             shctx.variables[var_name] = rhs;
             return rhs;
         }
+#if 0
         if (ctx->lhs) {
             std::string lhs = ctx->lhs->getText();
             XOUT(xout_debug) << "lhs=" << lhs << std::endl;
@@ -561,7 +562,6 @@ public:
                 return rhs;
             }
         }
-#if 1 // TBD
         if (ctx->var_index) {
             XOUT(xout_debug) << "var_index=" << ctx->var_index->getText() << std::endl;
             var_index = ctx->var_index->getText();
@@ -1032,24 +1032,64 @@ public:
         return visitChildren(ctx);
     }
 
-    virtual std::any visitDefFunction(a4shParser::DefFunctionContext *ctx) override {
+    virtual std::any visitCmdCompound(a4shParser::CmdCompoundContext *ctx) override {
         XOUT(xout_trace) << "\"" << ctx->getText() << "\"" << std::endl;
-        return {};
-    }
-
-    virtual std::any visitClauseIf(a4shParser::ClauseIfContext *ctx) override {
-        XOUT(xout_trace) << "\"" << ctx->getText() << "\"" << std::endl;
-        return {};
+        return visitChildren(ctx);
     }
 
     virtual std::any visitClauseWhile(a4shParser::ClauseWhileContext *ctx) override {
         XOUT(xout_trace) << "\"" << ctx->getText() << "\"" << std::endl;
-        return {};
+        return visitChildren(ctx);
+    }
+
+    virtual std::any visitClauseUntil(a4shParser::ClauseUntilContext *ctx) override {
+        XOUT(xout_trace) << "\"" << ctx->getText() << "\"" << std::endl;
+        return visitChildren(ctx);
+    }
+
+    virtual std::any visitClauseIf(a4shParser::ClauseIfContext *ctx) override {
+        XOUT(xout_trace) << "\"" << ctx->getText() << "\"" << std::endl;
+        return visitChildren(ctx);
     }
 
     virtual std::any visitClauseFor(a4shParser::ClauseForContext *ctx) override {
         XOUT(xout_trace) << "\"" << ctx->getText() << "\"" << std::endl;
-        return {};
+        return visitChildren(ctx);
+    }
+
+    virtual std::any visitClauseCase(a4shParser::ClauseCaseContext *ctx) override {
+        XOUT(xout_trace) << "\"" << ctx->getText() << "\"" << std::endl;
+        return visitChildren(ctx);
+    }
+
+    virtual std::any visitCaseItem(a4shParser::CaseItemContext *ctx) override {
+        XOUT(xout_trace) << "\"" << ctx->getText() << "\"" << std::endl;
+        return visitChildren(ctx);
+    }
+
+    virtual std::any visitSubshell(a4shParser::SubshellContext *ctx) override {
+        XOUT(xout_trace) << "\"" << ctx->getText() << "\"" << std::endl;
+        return visitChildren(ctx);
+    }
+
+    virtual std::any visitGroupBrace(a4shParser::GroupBraceContext *ctx) override {
+        XOUT(xout_trace) << "\"" << ctx->getText() << "\"" << std::endl;
+        return visitChildren(ctx);
+    }
+
+    virtual std::any visitCmdArith(a4shParser::CmdArithContext *ctx) override {
+        XOUT(xout_trace) << "\"" << ctx->getText() << "\"" << std::endl;
+        return visitChildren(ctx);
+    }
+
+    virtual std::any visitDefFunction(a4shParser::DefFunctionContext *ctx) override {
+        XOUT(xout_trace) << "\"" << ctx->getText() << "\"" << std::endl;
+        return visitChildren(ctx);
+    }
+
+    virtual std::any visitStmtLoopCtrl(a4shParser::StmtLoopCtrlContext *ctx) override {
+        XOUT(xout_trace) << "\"" << ctx->getText() << "\"" << std::endl;
+        return visitChildren(ctx);
     }
 
     virtual std::any visitStmtPrint(a4shParser::StmtPrintContext *ctx) override {
@@ -1069,6 +1109,26 @@ public:
             std::cout << s << std::endl;
         }
         return nullptr;
+    }
+
+    virtual std::any visitBlank(a4shParser::BlankContext *ctx) override {
+        XOUT(xout_trace) << "\"" << ctx->getText() << "\"" << std::endl;
+        return visitChildren(ctx);
+    }
+
+    virtual std::any visitEol(a4shParser::EolContext *ctx) override {
+        XOUT(xout_trace) << "\"" << ctx->getText() << "\"" << std::endl;
+        return visitChildren(ctx);
+    }
+
+    virtual std::any visitListNewline(a4shParser::ListNewlineContext *ctx) override {
+        XOUT(xout_trace) << "\"" << ctx->getText() << "\"" << std::endl;
+        return visitChildren(ctx);
+    }
+
+    virtual std::any visitSeparator(a4shParser::SeparatorContext *ctx) override {
+        XOUT(xout_trace) << "\"" << ctx->getText() << "\"" << std::endl;
+        return visitChildren(ctx);
     }
 
 

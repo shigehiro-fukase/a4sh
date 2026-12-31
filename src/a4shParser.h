@@ -48,20 +48,20 @@ public:
   };
 
   enum {
-    RuleProg = 0, RuleCmdComplete = 1, RuleLine = 2, RuleKeyword = 3, RuleCmdSimple = 4, 
-    RuleRedirect = 5, RuleInteger = 6, RuleOpRedirect = 7, RulePipeline = 8, 
-    RulePipelinePrefix = 9, RuleListCompound = 10, RuleListAndOr = 11, RuleCommand = 12, 
-    RuleWord = 13, RuleWordPart = 14, RuleExpandParam = 15, RuleParamItem = 16, 
-    RuleCommandSubstitution = 17, RuleSubstCommand = 18, RuleExpandArith = 19, 
-    RuleTokenArith = 20, RuleAssignment = 21, RuleItem = 22, RuleCsv = 23, 
-    RuleArg = 24, RuleFlag = 25, RuleArgValue = 26, RuleArgument = 27, RuleElement = 28, 
-    RuleExpr = 29, RuleArrayIntList = 30, RuleArrayStrList = 31, RuleArrayLiteral = 32, 
-    RuleStringSq = 33, RuleStringDq = 34, RuleStringDqContent = 35, RuleVariableExpansion = 36, 
-    RuleStrText = 37, RuleCmdCompound = 38, RuleClauseWhile = 39, RuleClauseUntil = 40, 
-    RuleClauseIf = 41, RuleClauseFor = 42, RuleClauseCase = 43, RuleCaseItem = 44, 
-    RuleSubshell = 45, RuleGroupBrace = 46, RuleCmdArith = 47, RuleDefFunction = 48, 
-    RuleStmtLoopCtrl = 49, RuleStmtBreak = 50, RuleStmtPrint = 51, RuleSubShell = 52, 
-    RuleBlank = 53, RuleEol = 54, RuleListNewline = 55, RuleSeparator = 56
+    RuleProg = 0, RuleCmdComplete = 1, RuleCmdLine = 2, RuleKeyword = 3, 
+    RuleCmdSimple = 4, RuleRedirect = 5, RuleInteger = 6, RuleOpRedirect = 7, 
+    RulePipeline = 8, RulePipelinePrefix = 9, RuleListCompound = 10, RuleListAndOr = 11, 
+    RuleCommand = 12, RuleItem = 13, RuleCsv = 14, RuleArg = 15, RuleFlag = 16, 
+    RuleArgValue = 17, RuleArgument = 18, RuleElement = 19, RuleExpr = 20, 
+    RuleArrayIntList = 21, RuleArrayStrList = 22, RuleArrayLiteral = 23, 
+    RuleStringSq = 24, RuleVariableExpansion = 25, RuleStrText = 26, RuleCmdCompound = 27, 
+    RuleClauseWhile = 28, RuleClauseUntil = 29, RuleClauseIf = 30, RuleClauseFor = 31, 
+    RuleClauseCase = 32, RuleCaseItem = 33, RuleSubshell = 34, RuleGroupBrace = 35, 
+    RuleCmdArith = 36, RuleDefFunction = 37, RuleStmtLoopCtrl = 38, RuleAssignment = 39, 
+    RuleWord = 40, RuleWordPart = 41, RuleStringDq = 42, RuleExpandParam = 43, 
+    RuleParamItem = 44, RuleSubstCommand = 45, RuleExpandArith = 46, RuleTokenArith = 47, 
+    RuleStmtPrint = 48, RuleBlank = 49, RuleEol = 50, RuleListNewline = 51, 
+    RuleSeparator = 52
   };
 
   explicit a4shParser(antlr4::TokenStream *input);
@@ -83,7 +83,7 @@ public:
 
   class ProgContext;
   class CmdCompleteContext;
-  class LineContext;
+  class CmdLineContext;
   class KeywordContext;
   class CmdSimpleContext;
   class RedirectContext;
@@ -94,15 +94,6 @@ public:
   class ListCompoundContext;
   class ListAndOrContext;
   class CommandContext;
-  class WordContext;
-  class WordPartContext;
-  class ExpandParamContext;
-  class ParamItemContext;
-  class CommandSubstitutionContext;
-  class SubstCommandContext;
-  class ExpandArithContext;
-  class TokenArithContext;
-  class AssignmentContext;
   class ItemContext;
   class CsvContext;
   class ArgContext;
@@ -115,8 +106,6 @@ public:
   class ArrayStrListContext;
   class ArrayLiteralContext;
   class StringSqContext;
-  class StringDqContext;
-  class StringDqContentContext;
   class VariableExpansionContext;
   class StrTextContext;
   class CmdCompoundContext;
@@ -131,9 +120,16 @@ public:
   class CmdArithContext;
   class DefFunctionContext;
   class StmtLoopCtrlContext;
-  class StmtBreakContext;
+  class AssignmentContext;
+  class WordContext;
+  class WordPartContext;
+  class StringDqContext;
+  class ExpandParamContext;
+  class ParamItemContext;
+  class SubstCommandContext;
+  class ExpandArithContext;
+  class TokenArithContext;
   class StmtPrintContext;
-  class SubShellContext;
   class BlankContext;
   class EolContext;
   class ListNewlineContext;
@@ -144,8 +140,8 @@ public:
     ProgContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
     antlr4::tree::TerminalNode *EOF();
-    std::vector<LineContext *> line();
-    LineContext* line(size_t i);
+    std::vector<CmdLineContext *> cmdLine();
+    CmdLineContext* cmdLine(size_t i);
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -176,9 +172,9 @@ public:
 
   CmdCompleteContext* cmdComplete();
 
-  class  LineContext : public antlr4::ParserRuleContext {
+  class  CmdLineContext : public antlr4::ParserRuleContext {
   public:
-    LineContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    CmdLineContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
     ListCompoundContext *listCompound();
     BlankContext *blank();
@@ -191,7 +187,7 @@ public:
    
   };
 
-  LineContext* line();
+  CmdLineContext* cmdLine();
 
   class  KeywordContext : public antlr4::ParserRuleContext {
   public:
@@ -387,226 +383,6 @@ public:
 
   CommandContext* command();
 
-  class  WordContext : public antlr4::ParserRuleContext {
-  public:
-    WordContext(antlr4::ParserRuleContext *parent, size_t invokingState);
-    virtual size_t getRuleIndex() const override;
-    std::vector<WordPartContext *> wordPart();
-    WordPartContext* wordPart(size_t i);
-
-
-    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
-   
-  };
-
-  WordContext* word();
-
-  class  WordPartContext : public antlr4::ParserRuleContext {
-  public:
-    WordPartContext(antlr4::ParserRuleContext *parent, size_t invokingState);
-    virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *WORD();
-    antlr4::tree::TerminalNode *ASSIGNMENT_PREFIX();
-    antlr4::tree::TerminalNode *EQ();
-    antlr4::tree::TerminalNode *LBRACK();
-    antlr4::tree::TerminalNode *RBRACK();
-    antlr4::tree::TerminalNode *IO_NUMBER();
-    antlr4::tree::TerminalNode *INTEGER();
-    antlr4::tree::TerminalNode *VAR_NAME();
-    antlr4::tree::TerminalNode *VAR_SPECIAL();
-    ExpandArithContext *expandArith();
-    ExpandParamContext *expandParam();
-    SubstCommandContext *substCommand();
-    StringDqContext *stringDq();
-    antlr4::tree::TerminalNode *STRING_SQ();
-    antlr4::tree::TerminalNode *IF();
-    antlr4::tree::TerminalNode *THEN();
-    antlr4::tree::TerminalNode *ELIF();
-    antlr4::tree::TerminalNode *ELSE();
-    antlr4::tree::TerminalNode *FI();
-    antlr4::tree::TerminalNode *FOR();
-    antlr4::tree::TerminalNode *IN();
-    antlr4::tree::TerminalNode *WHILE();
-    antlr4::tree::TerminalNode *UNTIL();
-    antlr4::tree::TerminalNode *DO();
-    antlr4::tree::TerminalNode *DONE();
-    antlr4::tree::TerminalNode *CASE();
-    antlr4::tree::TerminalNode *ESAC();
-    antlr4::tree::TerminalNode *BREAK();
-    antlr4::tree::TerminalNode *CONTINUE();
-    antlr4::tree::TerminalNode *FUNCTION();
-    antlr4::tree::TerminalNode *COPROC();
-    antlr4::tree::TerminalNode *SELECT();
-    antlr4::tree::TerminalNode *TIME();
-    antlr4::tree::TerminalNode *BANG();
-    antlr4::tree::TerminalNode *PATH();
-    antlr4::tree::TerminalNode *WILDCARD();
-    antlr4::tree::TerminalNode *XWORD();
-    antlr4::tree::TerminalNode *XSYM();
-
-
-    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
-   
-  };
-
-  WordPartContext* wordPart();
-
-  class  ExpandParamContext : public antlr4::ParserRuleContext {
-  public:
-    ExpandParamContext(antlr4::ParserRuleContext *parent, size_t invokingState);
-    virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *PARAM_OPEN();
-    antlr4::tree::TerminalNode *PARAM_CLOSE();
-    std::vector<antlr4::tree::TerminalNode *> PARAM_OP();
-    antlr4::tree::TerminalNode* PARAM_OP(size_t i);
-    std::vector<ParamItemContext *> paramItem();
-    ParamItemContext* paramItem(size_t i);
-
-
-    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
-   
-  };
-
-  ExpandParamContext* expandParam();
-
-  class  ParamItemContext : public antlr4::ParserRuleContext {
-  public:
-    ParamItemContext(antlr4::ParserRuleContext *parent, size_t invokingState);
-    virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *VAR_SPECIAL();
-    antlr4::tree::TerminalNode *VAR_NAME();
-    antlr4::tree::TerminalNode *PARAM_TEXT();
-    ExpandArithContext *expandArith();
-    ExpandParamContext *expandParam();
-    SubstCommandContext *substCommand();
-    StringDqContext *stringDq();
-    antlr4::tree::TerminalNode *STRING_SQ();
-
-
-    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
-   
-  };
-
-  ParamItemContext* paramItem();
-
-  class  CommandSubstitutionContext : public antlr4::ParserRuleContext {
-  public:
-    CommandSubstitutionContext(antlr4::ParserRuleContext *parent, size_t invokingState);
-    virtual size_t getRuleIndex() const override;
-    std::vector<antlr4::tree::TerminalNode *> GRV();
-    antlr4::tree::TerminalNode* GRV(size_t i);
-    ListCompoundContext *listCompound();
-    antlr4::tree::TerminalNode *DOL();
-    antlr4::tree::TerminalNode *LPAR();
-    antlr4::tree::TerminalNode *RPAR();
-
-
-    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
-   
-  };
-
-  CommandSubstitutionContext* commandSubstitution();
-
-  class  SubstCommandContext : public antlr4::ParserRuleContext {
-  public:
-    SubstCommandContext(antlr4::ParserRuleContext *parent, size_t invokingState);
-    virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *CMD_OPEN();
-    antlr4::tree::TerminalNode *RPAREN();
-    ListCompoundContext *listCompound();
-    std::vector<antlr4::tree::TerminalNode *> WS();
-    antlr4::tree::TerminalNode* WS(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> NL();
-    antlr4::tree::TerminalNode* NL(size_t i);
-    antlr4::tree::TerminalNode *BQUOTE_OPEN();
-    antlr4::tree::TerminalNode *BQUOTE_CLOSE();
-
-
-    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
-   
-  };
-
-  SubstCommandContext* substCommand();
-
-  class  ExpandArithContext : public antlr4::ParserRuleContext {
-  public:
-    ExpandArithContext(antlr4::ParserRuleContext *parent, size_t invokingState);
-    virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *ARITH_OPEN();
-    antlr4::tree::TerminalNode *ARITH_CLOSE();
-    std::vector<TokenArithContext *> tokenArith();
-    TokenArithContext* tokenArith(size_t i);
-
-
-    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
-   
-  };
-
-  ExpandArithContext* expandArith();
-
-  class  TokenArithContext : public antlr4::ParserRuleContext {
-  public:
-    TokenArithContext(antlr4::ParserRuleContext *parent, size_t invokingState);
-    virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *ARITH_NUM();
-    antlr4::tree::TerminalNode *ARITH_IDENT();
-    antlr4::tree::TerminalNode *ARITH_OP();
-    antlr4::tree::TerminalNode *ARITH_LPAREN();
-    antlr4::tree::TerminalNode *ARITH_RPAREN();
-    antlr4::tree::TerminalNode *VAR_NAME();
-    antlr4::tree::TerminalNode *VAR_SPECIAL();
-    ExpandArithContext *expandArith();
-    ExpandParamContext *expandParam();
-    SubstCommandContext *substCommand();
-
-
-    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
-   
-  };
-
-  TokenArithContext* tokenArith();
-
-  class  AssignmentContext : public antlr4::ParserRuleContext {
-  public:
-    antlr4::Token *var_name = nullptr;
-    a4shParser::WordContext *value = nullptr;
-    a4shParser::WordContext *wordContext = nullptr;
-    std::vector<WordContext *> elements;
-    antlr4::Token *array_name = nullptr;
-    a4shParser::WordContext *array_index = nullptr;
-    antlr4::Token *lhs = nullptr;
-    a4shParser::ExprContext *rhs = nullptr;
-    antlr4::Token *var_index = nullptr;
-    AssignmentContext(antlr4::ParserRuleContext *parent, size_t invokingState);
-    virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *ASSIGNMENT_PREFIX();
-    std::vector<WordContext *> word();
-    WordContext* word(size_t i);
-    antlr4::tree::TerminalNode *LPAREN();
-    antlr4::tree::TerminalNode *RPAREN();
-    std::vector<antlr4::tree::TerminalNode *> WS();
-    antlr4::tree::TerminalNode* WS(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> NL();
-    antlr4::tree::TerminalNode* NL(size_t i);
-    antlr4::tree::TerminalNode *LBRACK();
-    antlr4::tree::TerminalNode *RBRACK();
-    antlr4::tree::TerminalNode *EQ();
-    std::vector<antlr4::tree::TerminalNode *> WORD();
-    antlr4::tree::TerminalNode* WORD(size_t i);
-    antlr4::tree::TerminalNode *DUMMY_TOKEN();
-    antlr4::tree::TerminalNode *NUL();
-    ExprContext *expr();
-    ArgumentContext *argument();
-    ArrayLiteralContext *arrayLiteral();
-    antlr4::tree::TerminalNode *RBRC();
-
-
-    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
-   
-  };
-
-  AssignmentContext* assignment();
-
   class  ItemContext : public antlr4::ParserRuleContext {
   public:
     ItemContext(antlr4::ParserRuleContext *parent, size_t invokingState);
@@ -714,11 +490,11 @@ public:
     WordContext *word();
     antlr4::tree::TerminalNode *IDENTIFIER();
     IntegerContext *integer();
-    VariableExpansionContext *variableExpansion();
     KeywordContext *keyword();
     AssignmentContext *assignment();
     StringSqContext *stringSq();
     StringDqContext *stringDq();
+    VariableExpansionContext *variableExpansion();
     ExprContext *expr();
     antlr4::tree::TerminalNode *COMMA();
     antlr4::tree::TerminalNode *SLASH();
@@ -768,9 +544,9 @@ public:
   public:
     ExprStringArrayContext(ExprContext *ctx);
 
-    antlr4::tree::TerminalNode *LPAR();
+    antlr4::tree::TerminalNode *LPAREN();
     ArrayStrListContext *arrayStrList();
-    antlr4::tree::TerminalNode *RPAR();
+    antlr4::tree::TerminalNode *RPAREN();
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
   };
@@ -806,9 +582,9 @@ public:
   public:
     ExprIntArrayContext(ExprContext *ctx);
 
-    antlr4::tree::TerminalNode *LPAR();
+    antlr4::tree::TerminalNode *LPAREN();
     ArrayIntListContext *arrayIntList();
-    antlr4::tree::TerminalNode *RPAR();
+    antlr4::tree::TerminalNode *RPAREN();
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
   };
@@ -856,8 +632,8 @@ public:
   public:
     ArrayLiteralContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *LPAR();
-    antlr4::tree::TerminalNode *RPAR();
+    antlr4::tree::TerminalNode *LPAREN();
+    antlr4::tree::TerminalNode *RPAREN();
     std::vector<ArgumentContext *> argument();
     ArgumentContext* argument(size_t i);
 
@@ -880,79 +656,6 @@ public:
   };
 
   StringSqContext* stringSq();
-
-  class  StringDqContext : public antlr4::ParserRuleContext {
-  public:
-    StringDqContext(antlr4::ParserRuleContext *parent, size_t invokingState);
-    virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *DQUOTE_OPEN();
-    antlr4::tree::TerminalNode *DQUOTE_CLOSE();
-    std::vector<antlr4::tree::TerminalNode *> DQ_TEXT();
-    antlr4::tree::TerminalNode* DQ_TEXT(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> VAR_NAME();
-    antlr4::tree::TerminalNode* VAR_NAME(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> VAR_SPECIAL();
-    antlr4::tree::TerminalNode* VAR_SPECIAL(size_t i);
-    std::vector<ExpandArithContext *> expandArith();
-    ExpandArithContext* expandArith(size_t i);
-    std::vector<ExpandParamContext *> expandParam();
-    ExpandParamContext* expandParam(size_t i);
-    std::vector<SubstCommandContext *> substCommand();
-    SubstCommandContext* substCommand(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> DQ_ESCAPED();
-    antlr4::tree::TerminalNode* DQ_ESCAPED(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> DOL();
-    antlr4::tree::TerminalNode* DOL(size_t i);
-
-
-    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
-   
-  };
-
-  StringDqContext* stringDq();
-
-  class  StringDqContentContext : public antlr4::ParserRuleContext {
-  public:
-    StringDqContentContext(antlr4::ParserRuleContext *parent, size_t invokingState);
-   
-    StringDqContentContext() = default;
-    void copyFrom(StringDqContentContext *context);
-    using antlr4::ParserRuleContext::copyFrom;
-
-    virtual size_t getRuleIndex() const override;
-
-   
-  };
-
-  class  DqVarExContext : public StringDqContentContext {
-  public:
-    DqVarExContext(StringDqContentContext *ctx);
-
-    VariableExpansionContext *variableExpansion();
-
-    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
-  };
-
-  class  DqEscapeContext : public StringDqContentContext {
-  public:
-    DqEscapeContext(StringDqContentContext *ctx);
-
-    antlr4::tree::TerminalNode *DQ_ESCAPED();
-
-    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
-  };
-
-  class  DqStrChunkContext : public StringDqContentContext {
-  public:
-    DqStrChunkContext(StringDqContentContext *ctx);
-
-    std::vector<StrTextContext *> strText();
-    StrTextContext* strText(size_t i);
-
-    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
-  };
-
-  StringDqContentContext* stringDqContent();
 
   class  VariableExpansionContext : public antlr4::ParserRuleContext {
   public:
@@ -1085,11 +788,11 @@ public:
     ClauseWhileContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
     antlr4::tree::TerminalNode *WHILE();
+    std::vector<ListCompoundContext *> listCompound();
+    ListCompoundContext* listCompound(size_t i);
     std::vector<SeparatorContext *> separator();
     SeparatorContext* separator(size_t i);
     antlr4::tree::TerminalNode *DO();
-    std::vector<ListCompoundContext *> listCompound();
-    ListCompoundContext* listCompound(size_t i);
     antlr4::tree::TerminalNode *DONE();
     std::vector<antlr4::tree::TerminalNode *> WS();
     antlr4::tree::TerminalNode* WS(size_t i);
@@ -1131,17 +834,20 @@ public:
     ClauseIfContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
     antlr4::tree::TerminalNode *IF();
-    std::vector<BlankContext *> blank();
-    BlankContext* blank(size_t i);
     std::vector<ListCompoundContext *> listCompound();
     ListCompoundContext* listCompound(size_t i);
-    antlr4::tree::TerminalNode *THEN();
+    std::vector<SeparatorContext *> separator();
+    SeparatorContext* separator(size_t i);
+    std::vector<antlr4::tree::TerminalNode *> THEN();
+    antlr4::tree::TerminalNode* THEN(size_t i);
     antlr4::tree::TerminalNode *FI();
-    antlr4::tree::TerminalNode *ELSE();
     std::vector<antlr4::tree::TerminalNode *> WS();
     antlr4::tree::TerminalNode* WS(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> SEMI();
-    antlr4::tree::TerminalNode* SEMI(size_t i);
+    std::vector<antlr4::tree::TerminalNode *> ELIF();
+    antlr4::tree::TerminalNode* ELIF(size_t i);
+    antlr4::tree::TerminalNode *ELSE();
+    std::vector<antlr4::tree::TerminalNode *> NL();
+    antlr4::tree::TerminalNode* NL(size_t i);
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -1155,21 +861,18 @@ public:
     ClauseForContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
     antlr4::tree::TerminalNode *FOR();
-    std::vector<BlankContext *> blank();
-    BlankContext* blank(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> IDENTIFIER();
-    antlr4::tree::TerminalNode* IDENTIFIER(size_t i);
-    antlr4::tree::TerminalNode *IN();
+    std::vector<WordContext *> word();
+    WordContext* word(size_t i);
+    std::vector<SeparatorContext *> separator();
+    SeparatorContext* separator(size_t i);
     antlr4::tree::TerminalNode *DO();
+    ListCompoundContext *listCompound();
     antlr4::tree::TerminalNode *DONE();
-    std::vector<ListCompoundContext *> listCompound();
-    ListCompoundContext* listCompound(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> BREAK();
-    antlr4::tree::TerminalNode* BREAK(size_t i);
     std::vector<antlr4::tree::TerminalNode *> WS();
     antlr4::tree::TerminalNode* WS(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> SEMI();
-    antlr4::tree::TerminalNode* SEMI(size_t i);
+    antlr4::tree::TerminalNode *IN();
+    std::vector<antlr4::tree::TerminalNode *> NL();
+    antlr4::tree::TerminalNode* NL(size_t i);
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -1283,13 +986,17 @@ public:
   public:
     DefFunctionContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
+    WordContext *word();
+    antlr4::tree::TerminalNode *LPAREN();
+    antlr4::tree::TerminalNode *RPAREN();
+    CmdCompoundContext *cmdCompound();
     antlr4::tree::TerminalNode *FUNCTION();
-    antlr4::tree::TerminalNode *IDENTIFIER();
-    antlr4::tree::TerminalNode *LCBR();
-    ListCompoundContext *listCompound();
-    antlr4::tree::TerminalNode *RBRACE();
-    antlr4::tree::TerminalNode *LPAR();
-    antlr4::tree::TerminalNode *RPAR();
+    std::vector<antlr4::tree::TerminalNode *> WS();
+    antlr4::tree::TerminalNode* WS(size_t i);
+    std::vector<RedirectContext *> redirect();
+    RedirectContext* redirect(size_t i);
+    std::vector<antlr4::tree::TerminalNode *> NL();
+    antlr4::tree::TerminalNode* NL(size_t i);
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -1315,21 +1022,227 @@ public:
 
   StmtLoopCtrlContext* stmtLoopCtrl();
 
-  class  StmtBreakContext : public antlr4::ParserRuleContext {
+  class  AssignmentContext : public antlr4::ParserRuleContext {
   public:
-    StmtBreakContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    antlr4::Token *var_name = nullptr;
+    a4shParser::WordContext *value = nullptr;
+    a4shParser::WordContext *wordContext = nullptr;
+    std::vector<WordContext *> elements;
+    antlr4::Token *array_name = nullptr;
+    a4shParser::WordContext *array_index = nullptr;
+    AssignmentContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *BREAK();
-    WordContext *word();
+    antlr4::tree::TerminalNode *ASSIGNMENT_PREFIX();
+    std::vector<WordContext *> word();
+    WordContext* word(size_t i);
+    antlr4::tree::TerminalNode *LPAREN();
+    antlr4::tree::TerminalNode *RPAREN();
     std::vector<antlr4::tree::TerminalNode *> WS();
     antlr4::tree::TerminalNode* WS(size_t i);
+    std::vector<antlr4::tree::TerminalNode *> NL();
+    antlr4::tree::TerminalNode* NL(size_t i);
+    antlr4::tree::TerminalNode *LBRACK();
+    antlr4::tree::TerminalNode *RBRACK();
+    antlr4::tree::TerminalNode *EQ();
+    antlr4::tree::TerminalNode *WORD();
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
    
   };
 
-  StmtBreakContext* stmtBreak();
+  AssignmentContext* assignment();
+
+  class  WordContext : public antlr4::ParserRuleContext {
+  public:
+    WordContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    std::vector<WordPartContext *> wordPart();
+    WordPartContext* wordPart(size_t i);
+
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  WordContext* word();
+
+  class  WordPartContext : public antlr4::ParserRuleContext {
+  public:
+    WordPartContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *WORD();
+    antlr4::tree::TerminalNode *ASSIGNMENT_PREFIX();
+    antlr4::tree::TerminalNode *EQ();
+    antlr4::tree::TerminalNode *LBRACK();
+    antlr4::tree::TerminalNode *RBRACK();
+    antlr4::tree::TerminalNode *IO_NUMBER();
+    antlr4::tree::TerminalNode *INTEGER();
+    antlr4::tree::TerminalNode *VAR_NAME();
+    antlr4::tree::TerminalNode *VAR_SPECIAL();
+    ExpandArithContext *expandArith();
+    ExpandParamContext *expandParam();
+    SubstCommandContext *substCommand();
+    StringDqContext *stringDq();
+    antlr4::tree::TerminalNode *STRING_SQ();
+    antlr4::tree::TerminalNode *IF();
+    antlr4::tree::TerminalNode *THEN();
+    antlr4::tree::TerminalNode *ELIF();
+    antlr4::tree::TerminalNode *ELSE();
+    antlr4::tree::TerminalNode *FI();
+    antlr4::tree::TerminalNode *FOR();
+    antlr4::tree::TerminalNode *IN();
+    antlr4::tree::TerminalNode *WHILE();
+    antlr4::tree::TerminalNode *UNTIL();
+    antlr4::tree::TerminalNode *DO();
+    antlr4::tree::TerminalNode *DONE();
+    antlr4::tree::TerminalNode *CASE();
+    antlr4::tree::TerminalNode *ESAC();
+    antlr4::tree::TerminalNode *BREAK();
+    antlr4::tree::TerminalNode *CONTINUE();
+    antlr4::tree::TerminalNode *FUNCTION();
+    antlr4::tree::TerminalNode *COPROC();
+    antlr4::tree::TerminalNode *SELECT();
+    antlr4::tree::TerminalNode *TIME();
+    antlr4::tree::TerminalNode *BANG();
+    antlr4::tree::TerminalNode *PATH();
+    antlr4::tree::TerminalNode *WILDCARD();
+    antlr4::tree::TerminalNode *XWORD();
+    antlr4::tree::TerminalNode *XSYM();
+
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  WordPartContext* wordPart();
+
+  class  StringDqContext : public antlr4::ParserRuleContext {
+  public:
+    StringDqContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *DQUOTE_OPEN();
+    antlr4::tree::TerminalNode *DQUOTE_CLOSE();
+    std::vector<antlr4::tree::TerminalNode *> DQ_TEXT();
+    antlr4::tree::TerminalNode* DQ_TEXT(size_t i);
+    std::vector<antlr4::tree::TerminalNode *> VAR_NAME();
+    antlr4::tree::TerminalNode* VAR_NAME(size_t i);
+    std::vector<antlr4::tree::TerminalNode *> VAR_SPECIAL();
+    antlr4::tree::TerminalNode* VAR_SPECIAL(size_t i);
+    std::vector<ExpandArithContext *> expandArith();
+    ExpandArithContext* expandArith(size_t i);
+    std::vector<ExpandParamContext *> expandParam();
+    ExpandParamContext* expandParam(size_t i);
+    std::vector<SubstCommandContext *> substCommand();
+    SubstCommandContext* substCommand(size_t i);
+    std::vector<antlr4::tree::TerminalNode *> DQ_ESCAPED();
+    antlr4::tree::TerminalNode* DQ_ESCAPED(size_t i);
+    std::vector<antlr4::tree::TerminalNode *> DOL();
+    antlr4::tree::TerminalNode* DOL(size_t i);
+
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  StringDqContext* stringDq();
+
+  class  ExpandParamContext : public antlr4::ParserRuleContext {
+  public:
+    ExpandParamContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *PARAM_OPEN();
+    antlr4::tree::TerminalNode *PARAM_CLOSE();
+    std::vector<antlr4::tree::TerminalNode *> PARAM_OP();
+    antlr4::tree::TerminalNode* PARAM_OP(size_t i);
+    std::vector<ParamItemContext *> paramItem();
+    ParamItemContext* paramItem(size_t i);
+
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  ExpandParamContext* expandParam();
+
+  class  ParamItemContext : public antlr4::ParserRuleContext {
+  public:
+    ParamItemContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *VAR_SPECIAL();
+    antlr4::tree::TerminalNode *VAR_NAME();
+    antlr4::tree::TerminalNode *PARAM_TEXT();
+    ExpandArithContext *expandArith();
+    ExpandParamContext *expandParam();
+    SubstCommandContext *substCommand();
+    StringDqContext *stringDq();
+    antlr4::tree::TerminalNode *STRING_SQ();
+
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  ParamItemContext* paramItem();
+
+  class  SubstCommandContext : public antlr4::ParserRuleContext {
+  public:
+    SubstCommandContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *CMD_OPEN();
+    antlr4::tree::TerminalNode *RPAREN();
+    ListCompoundContext *listCompound();
+    std::vector<antlr4::tree::TerminalNode *> WS();
+    antlr4::tree::TerminalNode* WS(size_t i);
+    std::vector<antlr4::tree::TerminalNode *> NL();
+    antlr4::tree::TerminalNode* NL(size_t i);
+    antlr4::tree::TerminalNode *BQUOTE_OPEN();
+    antlr4::tree::TerminalNode *BQUOTE_CLOSE();
+
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  SubstCommandContext* substCommand();
+
+  class  ExpandArithContext : public antlr4::ParserRuleContext {
+  public:
+    ExpandArithContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *ARITH_OPEN();
+    antlr4::tree::TerminalNode *ARITH_CLOSE();
+    std::vector<TokenArithContext *> tokenArith();
+    TokenArithContext* tokenArith(size_t i);
+
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  ExpandArithContext* expandArith();
+
+  class  TokenArithContext : public antlr4::ParserRuleContext {
+  public:
+    TokenArithContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *ARITH_NUM();
+    antlr4::tree::TerminalNode *ARITH_IDENT();
+    antlr4::tree::TerminalNode *ARITH_OP();
+    antlr4::tree::TerminalNode *ARITH_LPAREN();
+    antlr4::tree::TerminalNode *ARITH_RPAREN();
+    antlr4::tree::TerminalNode *VAR_NAME();
+    antlr4::tree::TerminalNode *VAR_SPECIAL();
+    ExpandArithContext *expandArith();
+    ExpandParamContext *expandParam();
+    SubstCommandContext *substCommand();
+
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  TokenArithContext* tokenArith();
 
   class  StmtPrintContext : public antlr4::ParserRuleContext {
   public:
@@ -1347,21 +1260,6 @@ public:
   };
 
   StmtPrintContext* stmtPrint();
-
-  class  SubShellContext : public antlr4::ParserRuleContext {
-  public:
-    SubShellContext(antlr4::ParserRuleContext *parent, size_t invokingState);
-    virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *LPAR();
-    ListCompoundContext *listCompound();
-    antlr4::tree::TerminalNode *RPAR();
-
-
-    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
-   
-  };
-
-  SubShellContext* subShell();
 
   class  BlankContext : public antlr4::ParserRuleContext {
   public:

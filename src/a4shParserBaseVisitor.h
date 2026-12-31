@@ -23,7 +23,7 @@ public:
     return visitChildren(ctx);
   }
 
-  virtual std::any visitLine(a4shParser::LineContext *ctx) override {
+  virtual std::any visitCmdLine(a4shParser::CmdLineContext *ctx) override {
     return visitChildren(ctx);
   }
 
@@ -64,42 +64,6 @@ public:
   }
 
   virtual std::any visitCommand(a4shParser::CommandContext *ctx) override {
-    return visitChildren(ctx);
-  }
-
-  virtual std::any visitWord(a4shParser::WordContext *ctx) override {
-    return visitChildren(ctx);
-  }
-
-  virtual std::any visitWordPart(a4shParser::WordPartContext *ctx) override {
-    return visitChildren(ctx);
-  }
-
-  virtual std::any visitExpandParam(a4shParser::ExpandParamContext *ctx) override {
-    return visitChildren(ctx);
-  }
-
-  virtual std::any visitParamItem(a4shParser::ParamItemContext *ctx) override {
-    return visitChildren(ctx);
-  }
-
-  virtual std::any visitCommandSubstitution(a4shParser::CommandSubstitutionContext *ctx) override {
-    return visitChildren(ctx);
-  }
-
-  virtual std::any visitSubstCommand(a4shParser::SubstCommandContext *ctx) override {
-    return visitChildren(ctx);
-  }
-
-  virtual std::any visitExpandArith(a4shParser::ExpandArithContext *ctx) override {
-    return visitChildren(ctx);
-  }
-
-  virtual std::any visitTokenArith(a4shParser::TokenArithContext *ctx) override {
-    return visitChildren(ctx);
-  }
-
-  virtual std::any visitAssignment(a4shParser::AssignmentContext *ctx) override {
     return visitChildren(ctx);
   }
 
@@ -179,22 +143,6 @@ public:
     return visitChildren(ctx);
   }
 
-  virtual std::any visitStringDq(a4shParser::StringDqContext *ctx) override {
-    return visitChildren(ctx);
-  }
-
-  virtual std::any visitDqVarEx(a4shParser::DqVarExContext *ctx) override {
-    return visitChildren(ctx);
-  }
-
-  virtual std::any visitDqStrChunk(a4shParser::DqStrChunkContext *ctx) override {
-    return visitChildren(ctx);
-  }
-
-  virtual std::any visitDqEscape(a4shParser::DqEscapeContext *ctx) override {
-    return visitChildren(ctx);
-  }
-
   virtual std::any visitVeSimple(a4shParser::VeSimpleContext *ctx) override {
     return visitChildren(ctx);
   }
@@ -267,15 +215,43 @@ public:
     return visitChildren(ctx);
   }
 
-  virtual std::any visitStmtBreak(a4shParser::StmtBreakContext *ctx) override {
+  virtual std::any visitAssignment(a4shParser::AssignmentContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitWord(a4shParser::WordContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitWordPart(a4shParser::WordPartContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitStringDq(a4shParser::StringDqContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitExpandParam(a4shParser::ExpandParamContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitParamItem(a4shParser::ParamItemContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitSubstCommand(a4shParser::SubstCommandContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitExpandArith(a4shParser::ExpandArithContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitTokenArith(a4shParser::TokenArithContext *ctx) override {
     return visitChildren(ctx);
   }
 
   virtual std::any visitStmtPrint(a4shParser::StmtPrintContext *ctx) override {
-    return visitChildren(ctx);
-  }
-
-  virtual std::any visitSubShell(a4shParser::SubShellContext *ctx) override {
     return visitChildren(ctx);
   }
 
