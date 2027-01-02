@@ -85,11 +85,11 @@ extern OptOstream xout_trace;
 extern OptOstream xout_debug;
 
 #define XSTREAM(x) ((x.rdbuf()->is_enable()) ? x : cnull)
-#if defined(__FILE_NAME__)
-#define XOUT(x, ...) XSTREAM(x) << __FILE_NAME__ << ":" << __LINE__ << ":" << __func__ << ": "
-#else // !defined(__FILE_NAME__)
-#define XOUT(x, ...) XSTREAM(x) << __LINE__ << ":" << __func__ << ": "
-#endif
+#if defined(__DEBUG__)
+#define XOUT(x, ...) XSTREAM(x) << __FILENAME__ << ":" << __LINE__ << ":" << __func__ << ": "
+#else // !defined(__DEBUG__)
+#define XOUT(x, ...) XSTREAM(x) << __func__ << ": "
+#endif // __DEBUG__
 
 extern bool get_file(std::istream &is, std::string &s);
 extern int get_line(std::istream &is, std::string &s);

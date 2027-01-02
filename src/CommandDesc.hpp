@@ -64,7 +64,7 @@ namespace a4sh {
                 if (!prep.is_both && !redir.ioNumber.empty()) {
                     // std::stoi の代わりに安全な関数を使用
                     if (!util::parse_fd(redir.ioNumber, prep.target_fd)) {
-                        std::cerr << "Pipeline Error: Invalid ioNumber \"" << redir.ioNumber << "\"\n";
+                        EOUT << "Pipeline: Invalid ioNumber \"" << redir.ioNumber << "\"\n";
                         return false;
                     }
                 } else {
@@ -80,7 +80,7 @@ namespace a4sh {
                     // FDの複製・統合（1>&2 など）はファイルを開かないので、番号を控えるだけ
                     // argument (複製元のFD) も同様に安全にパース
                     if (!util::parse_fd(redir.argument, prep.opened_fd)) {
-                        std::cerr << "Pipeline Error: Invalid FD argument \"" << redir.argument << "\"\n";
+                        EOUT << "Pipeline: Invalid FD argument \"" << redir.argument << "\"\n";
                         return false;
                     }
                 } else {
@@ -96,7 +96,7 @@ namespace a4sh {
                     int fd = open(redir.argument.c_str(), flags, 0644);
                     if (fd < 0) {
                         // ここでエラーを検知. 親プロセスなので、即座に中断の判断ができる
-                        std::cerr << "Pipeline Error: Failed to open file \"" << redir.argument 
+                        EOUT << "Pipeline: Failed to open file \"" << redir.argument 
                             << "\" (" << strerror(errno) << ")" << std::endl;
                         return false;
                     }

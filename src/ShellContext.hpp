@@ -90,7 +90,7 @@ public:
                 if (ifs && ::get_file(ifs, code)) {
                     retval = this->exec_source(code, args);
                     if (retval != 0) {
-                        std::cerr << "Error: loading rc file: \"" << file << "\"" << std::endl;
+                        EOUT << "loading rc file: \"" << file << "\"" << std::endl;
                         return retval;
                     } else {
                         this->rc_files_loaded.push_back(file);
@@ -543,7 +543,7 @@ public:
                 av_off++;
             } else if (arg == "-a") {
                 if ((i+1) >= args.size()) {
-                    std::cerr << "Need more argument" << std::endl;
+                    EOUT << "Need more argument" << std::endl;
                     this->exit_status = 127;
                     return this->exit_status;
                 }
@@ -700,7 +700,7 @@ public:
 
         std::ifstream ifs(filename, std::ios::binary);
         if (!ifs) {
-            std::cerr << "Error: open file \"" << filename << "\"" << std::endl
+            EOUT << "open file \"" << filename << "\"" << std::endl
                 << std::flush;
             return -1;
         }
@@ -718,7 +718,7 @@ public:
 #else
         bool b = ::get_file(ifs, code);
         if (!b) {
-            std::cerr << "Error: read file \"" << filename << "\"" << std::endl
+            EOUT << "read file \"" << filename << "\"" << std::endl
                 << std::flush;
             ifs.close();
             return -1;

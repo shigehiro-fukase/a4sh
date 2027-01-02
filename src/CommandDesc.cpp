@@ -29,8 +29,7 @@ int CommandDesc::setName(const std::string &name) {
                     this->argv.push_back(path1);
                 } else {
                     XOUT(xout_debug) << "none" << std::endl;
-                    std::cerr << PROJECT_NAME << ":"
-                        << " alias " << name << ":"
+                    EOUT << "alias " << name << ":"
                         << " command " << alias_cmd << ":"
                         << " No such file or directory"
                         << std::endl;
@@ -50,7 +49,7 @@ int CommandDesc::setName(const std::string &name) {
         this->argv.push_back(this->command_path);
     } else {
         XOUT(xout_debug) << "unknown path=" << this->command_path << std::endl;
-        std::cerr << PROJECT_NAME << ": " << name << ": No such file or directory" << std::endl;
+        EOUT << name << ": No such file or directory" << std::endl;
         return 127;
     }
 

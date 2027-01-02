@@ -1086,7 +1086,7 @@ public:
             signal(SIGTSTP, SIG_DFL);
 
             a = visitListCompoundEx(ctx->listCompound(), false);
-            exit(shctx.exit_status);
+            exit(WEXITSTATUS(shctx.exit_status));
             return a;
         } else {
             // parent process
@@ -1099,6 +1099,7 @@ public:
             // wait(&status);
             waitpid(pid, &status, WUNTRACED);
 
+            shctx.exit_status = status;
             tcsetpgrp(STDIN_FILENO, pgid);
             return status;
         }

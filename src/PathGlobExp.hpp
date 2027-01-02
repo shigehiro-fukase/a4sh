@@ -21,9 +21,9 @@ static inline int path_glob(const std::string& path, std::vector<std::string> &r
             results.push_back(glob_result.gl_pathv[i]);
         }
     } else if (return_value == GLOB_NOMATCH) {
-        // std::cerr << "マッチするファイルが見つかりませんでした。" << std::endl;
+        // EOUT << "マッチするファイルが見つかりませんでした。" << std::endl;
     } else {
-        // std::cerr << "glob エラーが発生しました。" << std::endl;
+        // EOUT << "glob エラーが発生しました。" << std::endl;
     }
 
     // メモリを解放
@@ -46,7 +46,7 @@ static inline int path_wordexp(const std::string& path, std::vector<std::string>
         }
     } else {
         // エラー処理（WRDE_BADVAL: 環境変数未定義, WRDE_CMDSUB: コマンド置換検知など）
-        // std::cerr << "展開エラー（コード: " << result << "）が発生しました。\n";
+        // EOUT << "展開エラー（コード: " << result << "）が発生しました。\n";
     }
 
     // メモリ解放

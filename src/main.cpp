@@ -117,7 +117,7 @@ int main(int argc, const char **argv) {
     program_path = util::get_self_path();
 
     if ((retval = parse_options(g_opts, argc, argv)) < 0) {
-        std::cerr << "Error: parse options" << std::endl;
+        EOUT << "Cannot parse options" << std::endl;
         return EXIT_FAILURE;
     }
 
@@ -244,7 +244,7 @@ int main(int argc, const char **argv) {
                 << errorListener.isMissingMoreInput() << std::endl;
             isMoreInputNeeded = 1;
         } else if (errorListener.hasOtherErrors()) {
-            std::cerr << "Syntax Error: " << errorListener.getErrorMessage() << std::endl;
+            EOUT << "Syntax Error: " << errorListener.getErrorMessage() << std::endl;
             if (g_opts.x_sexpr > 1) {
                 AstVisitor av(shctx);
                 av.parse(inputBuffer);

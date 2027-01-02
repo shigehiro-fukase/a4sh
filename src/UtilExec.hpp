@@ -59,7 +59,7 @@ static inline int exec_vs(const std::vector<std::string>& args, const std::strin
         // WRDE_SHOWERR: Output errors to standard error
         int ret = wordexp(cmd.c_str(), &p, WRDE_NOCMD | WRDE_SHOWERR);
         if (ret != 0) {
-            std::cerr << "Error: cannot parse command arguments" << std::endl;
+            EOUT << "cannot parse command arguments" << std::endl;
             return 1;
         }
 
@@ -124,7 +124,7 @@ static inline int exec_vs(const std::vector<std::string>& args, const std::strin
 
             int ret = wordexp(safe_arg.c_str(), &p, flags);
             if (ret != 0) {
-                std::cerr << "Error: cannot parse argument \"" << arg << "\"" << std::endl;
+                EOUT << "cannot parse argument \"" << arg << "\"" << std::endl;
                 if (initialized) {
                     wordfree(&p);
                 }
@@ -291,6 +291,11 @@ static inline int spawn_vs(const std::vector<std::string>& args
         signal(SIGTSTP, SIG_DFL);
 
         status = exec_vs(args, pathname);
+        if (status == 1) { // parse argument failed
+            exit(1);
+        } else if (status == -1) { // execv failed
+            exit(1);
+        }
     } else {
         // parent process
         cpid = pid;

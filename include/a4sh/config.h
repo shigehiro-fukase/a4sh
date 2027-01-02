@@ -11,15 +11,15 @@
 /* #undef IS_COMPILER_MSVC */
 
 // バージョン情報の埋め込み
-#define VERSION_STRING          "0.0.0.696"
+#define VERSION_STRING          "0.0.0.703"
 #define VERSION_MAJOR           0
 #define VERSION_MINOR           0
 #define VERSION_PATCH           0
-#define VERSION_TWEAK           696
+#define VERSION_TWEAK           703
 
-#define GIT_COMMIT_HASH         "9ab68620906995ca5fe3ebc35ed80aaa87b32e86"
-#define GIT_COMMIT_HASH_SHORT   "9ab68620"
-#define GIT_COMMIT_DATE         "2027-01-02 12:49:00 +0900"
+#define GIT_COMMIT_HASH         "ace45ef34ab3685b2a69e9d63cb18de6c9e628d4"
+#define GIT_COMMIT_HASH_SHORT   "ace45ef3"
+#define GIT_COMMIT_DATE         "2027-01-02 17:37:10 +0900"
 #define GIT_COMMIT_AUTHOR       "Shigehiro Fukase"
 #define GIT_COMMIT_EMAIL        "shigehiro.fukase@gmail.com"
 #define GIT_BRANCH_NAME         "dev"

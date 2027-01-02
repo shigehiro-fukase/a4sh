@@ -29,7 +29,7 @@ namespace a4sh {
             if (!is_both && !this->ioNumber.empty()) {
                 // std::stoi の代わりに安全な関数を使用
                 if (!util::parse_fd(this->ioNumber, target_fd)) {
-                    std::cerr << "Pipeline Error: Invalid ioNumber \"" << this->ioNumber << "\"\n";
+                    EOUT << "Pipeline: Invalid ioNumber \"" << this->ioNumber << "\"\n";
                     return false;
                 }
             } else {
@@ -83,7 +83,7 @@ namespace a4sh {
                 int src_fd = -1;
                 // std::stoi の代わりに安全な関数を使用
                 if (!util::parse_fd(this->argument, src_fd)) {
-                    std::cerr << "Pipeline Error: Invalid FD argument \"" << this->argument << "\"\n";
+                    EOUT << "Pipeline: Invalid FD argument \"" << this->argument << "\"\n";
                     return false;
                 }
                 if (is_both) {

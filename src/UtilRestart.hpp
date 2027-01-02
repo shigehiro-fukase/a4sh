@@ -59,7 +59,7 @@ static inline void set_cloexec_for_all_fds() {
 
         // Add and set the FD_CLOEXEC flag
         if (fcntl(fd, F_SETFD, flags | FD_CLOEXEC) == -1) {
-            std::cerr << "Failed to set FD_CLOEXEC for FD " << fd << std::endl;
+            EOUT << "Failed to set FD_CLOEXEC for FD " << fd << std::endl;
         }
     }
 
@@ -69,7 +69,7 @@ static inline void set_cloexec_for_all_fds() {
 static inline int restart_self(const std::string &self_path, int argc, const char* argv[]) {
     // Use the "original path" saved at startup
     if (self_path.empty()) {
-        std::cerr << "Error: No saved path available." << std::endl;
+        EOUT << "Saved path NOT available." << std::endl;
         return -1;
     }
 

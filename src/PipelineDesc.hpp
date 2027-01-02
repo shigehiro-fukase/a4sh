@@ -562,8 +562,7 @@ namespace a4sh {
                     }
                     else if (ret == 0) {
                         // タイムアウト発生（指定時間内に新しいデータが来なかった）
-                        std::cerr << "\n[エラー] パイプラインが無通信のためタイムアウトしました ("
-                            << timeout_ms << "ms)\n";
+                        EOUT << "\nPipeline timed out (" << timeout_ms << "ms)\n";
                         is_timeout = true;
                         break;
                     }
@@ -728,9 +727,8 @@ namespace a4sh {
 
                             // 正常終了（exit 0）以外、またはシグナルで異常死した場合
                             if ((WIFEXITED(status) && WEXITSTATUS(status) != 0) || WIFSIGNALED(status)) {
-                                std::cerr << "\n[中断] コマンド [" << i << "] (" << this->commands[i]->argv[0]
-                                    << ") がエラー終了したため、後続をキルします。\n";
-
+                                EOUT << "\nCommand[" << i << "] (" << this->commands[i]->argv[0]
+                                    << ")  terminated with an error, abort and killing those followings\n";
                                 // このコマンドより後ろのプロセスをすべて強制終了
                                 result.kill_subsequent(i);
                                 aborted = true;
@@ -896,7 +894,8 @@ namespace a4sh {
                         pid_t check_pid = waitpid(result.pids[i], &status, WNOHANG);
                         if (check_pid > 0) {
                             if ((WIFEXITED(status) && WEXITSTATUS(status) != 0) || WIFSIGNALED(status)) {
-                                std::cerr << "\n[中断] コマンド [" << i << "] がエラー終了したため、後続をキルします。\n";
+                                EOUT << "\nCommand[" << i << "] (" << this->commands[i]->argv[0]
+                                    << ")  terminated with an error, abort and killing those followings\n";
                                 result.kill_subsequent(i);
                                 aborted = true;
                                 break;
@@ -1040,7 +1039,7 @@ namespace a4sh {
                 if (!(*this->commands[i]).prepare_redirects_in_parent(prepared_redirects)) {
                     // 🔥 リダイレクト失敗！
                     // すでに前段のループで起動してしまった子プロセス（もしあれば）をすべて安全に回収・停止する
-                    std::cerr << "Aborting pipeline execution due to redirection failure.\n";
+                    EOUT << "Aborting pipeline execution due to redirection failure.\n";
                     for (size_t j = 0; j < i; ++j) {
                         if (result.pids[j] > 0) {
                             kill(result.pids[j], SIGKILL); // 起動済みの前段コマンドを強制終了

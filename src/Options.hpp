@@ -4,10 +4,13 @@
 
 #include <cstdlib>
 #include <cstring>
+#include <string>
+#include <chrono>
+#include <ctime>
+#include <iomanip>
 #include <iostream>
 #include <fstream>
 #include <sstream>
-#include <string>
 
 #include "a4sh/config.h"
 
@@ -36,6 +39,65 @@ struct options {
     OPTIONS_LIST
 #undef X
 };
+
+static inline std::string get_timestamp() {
+    using namespace std::chrono;
+
+    auto now = system_clock::now();
+    auto ms = duration_cast<milliseconds>(now.time_since_epoch()) % 1000;
+    std::time_t now_c = system_clock::to_time_t(now);
+
+    std::tm tm_buf{};
+#if defined(_WIN32)
+    localtime_s(&tm_buf, &now_c);
+#else
+    localtime_r(&now_c, &tm_buf);
+#endif
+
+    // "YYYYMMDDHHMMSS.sss"
+    std::ostringstream oss;
+    oss << std::put_time(&tm_buf, "%Y%m%d%H%M%S")
+        << '.' << std::setfill('0') << std::setw(3) << ms.count();
+
+    return oss.str();
+}
+
+#if defined(__FILE_NAME__)
+  #define __FILENAME__ __FILE_NAME__
+#else // !defined(__FILE_NAME__)
+  #ifndef __cplusplus
+    #define __FILENAME__ (strrchr(__FILE__, '/') ? strrchr(__FILE__, '/') + 1 : __FILE__)
+  #else // __cplusplus // C++ only
+
+    #if __cplusplus >= 202002L // C++20 or later
+      // std::source_location::current().file_name()
+      @@@ TODO
+    #elif __cplusplus >= 201103L // C++11 or C++17
+      // https://stackoverflow.com/questions/8487986/file-macro-shows-full-path
+      // C++11 msvc2015u3,gcc5.4,clang3.8.0
+      template <typename T, size_t S>
+      inline constexpr size_t get_file_name_offset(const T (& str)[S], size_t i = S - 1) {
+          return (str[i] == '/' || str[i] == '\\') ? i + 1 : (i > 0 ? get_file_name_offset(str, i - 1) : 0);
+      }
+      template <typename T> inline constexpr size_t get_file_name_offset(T (& str)[1]) { return 0; }
+      #define __FILENAME__ &__FILE__[get_file_name_offset(__FILE__)]
+    #else // C++98 / C++03
+      @@@ NOTSUP
+    #endif
+
+  #endif // __cplusplus
+#endif // defined(__FILE_NAME__)
+
+#ifndef EOUT
+#if defined(__DEBUG__)
+#define EOUT std::cerr << "[" << getpid() << ":" << get_timestamp()<< ":" \
+    << __FILENAME__ << ":" << __func__ << ":" << __LINE__ << ":" << "ERROR] "
+#else // !defined(__DEBUG__)
+#define EOUT std::cerr << "[" << getpid() << ":" << get_timestamp()<< ":" << "ERROR] "
+#endif // __DEBUG__
+#else
+@@@
+#endif // EOUT
 
 static inline int parse_options(struct options &opt, int argc, const char **argv) {
     bool accept_options = true;
@@ -145,7 +207,7 @@ static inline int parse_options(struct options &opt, int argc, const char **argv
                 opt.input = arg;
                 static std::ifstream ifs(opt.input, std::ios::binary);
                 if (!ifs) {
-                    std::cerr << "Can't open file \"" << opt.input << "\"" << std::endl
+                    EOUT << "Can't open file \"" << opt.input << "\"" << std::endl
                         << std::flush;
                     return -1;
                 }

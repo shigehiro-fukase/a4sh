@@ -272,7 +272,7 @@ static inline std::filesystem::path resolve_user_path(const std::string& input_s
         const char* oldpwd = std::getenv("OLDPWD");
         if (!oldpwd) {
             ec = std::make_error_code(std::errc::no_such_file_or_directory);
-            // std::cerr << "OLDPWD not exist" << std::endl;
+            // EOUT << "OLDPWD not exist" << std::endl;
             return std::filesystem::path();
         }
         return std::filesystem::path(oldpwd);
@@ -321,13 +321,13 @@ static inline bool change_directory(const std::string& path_str, bool physical_m
 
     std::filesystem::path cwd = std::filesystem::current_path(ec);
     if (ec) {
-        // std::cerr << "Could not get current directory: " << ec.message() << std::endl;
+        EOUT << "Could not get current directory: " << ec.message() << std::endl;
         return false;
     }
 
     std::filesystem::path target = resolve_user_path(path_str, ec);
     if (ec || (path_str.empty() && target.empty())) {
-        // std::cerr << "Could not resolve path name" << std::endl;
+        EOUT << "Could not resolve path name" << std::endl;
         return false;
     }
 
@@ -339,14 +339,14 @@ static inline bool change_directory(const std::string& path_str, bool physical_m
         canonical_target = std::filesystem::weakly_canonical(target, ec);
     }
     if (ec) {
-        // std::cerr << ec.message() << std::endl;
+        // EOUT << ec.message() << std::endl;
         return false;
     }
 
     // Equivalent to `int chdir(const char *path)`
     std::filesystem::current_path(canonical_target, ec);
     if (ec) {
-        // std::cerr << "cd: " << target.string() << ": " << ec.message() << std::endl;
+        // EOUT << "cd: " << target.string() << ": " << ec.message() << std::endl;
         return false;
     }
 
