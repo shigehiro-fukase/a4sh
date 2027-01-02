@@ -44,11 +44,11 @@ public:
         return parse_tree->toStringTree(parser);
     }
 
-    virtual std::any visitListCompound(a4shParser::ListCompoundContext *ctx) override {
+    std::any visitListCompoundEx(a4shParser::ListCompoundContext *ctx, bool subshell=false) {
         XOUT(xout_trace) << "\"" << ctx->getText() << "\"" << std::endl;
         for (size_t i=0; i<ctx->children.size(); i++) {
             if (auto *elctx = dynamic_cast<a4shParser::ListAndOrContext*>(ctx->children[i])) {
-                bool bg = false;
+                bool bg = subshell;
                 if ((i+1) <ctx->children.size()) {
                     if (auto *sctx = dynamic_cast<a4shParser::SeparatorContext*>(ctx->children[i+1])) {
                         if (sctx->AMP() != nullptr) bg = true;
@@ -127,6 +127,10 @@ public:
             }
         }
         return shctx.exit_status;
+    }
+    virtual std::any visitListCompound(a4shParser::ListCompoundContext *ctx) override {
+        XOUT(xout_trace) << "\"" << ctx->getText() << "\"" << std::endl;
+        return visitListCompoundEx(ctx, false);
     }
 
     virtual std::any visitPipeline(a4shParser::PipelineContext *ctx) override {
@@ -1069,7 +1073,36 @@ public:
 
     virtual std::any visitSubshell(a4shParser::SubshellContext *ctx) override {
         XOUT(xout_trace) << "\"" << ctx->getText() << "\"" << std::endl;
-        return visitChildren(ctx);
+        std::any a;
+        pid_t pgid = getpgrp();
+        pid_t pid = fork();
+        if (pid < 0) {
+            perror("fork failed");
+            return -1;
+        } else if (pid == 0) {
+            // child process
+            setpgid(0, 0);
+            signal(SIGINT, SIG_DFL);
+            signal(SIGTSTP, SIG_DFL);
+
+            a = visitListCompoundEx(ctx->listCompound(), false);
+            exit(shctx.exit_status);
+            return a;
+        } else {
+            // parent process
+            setpgid(pid, pid);
+            tcsetpgrp(STDIN_FILENO, pid);
+
+            // wait child
+            int status;
+            // To catch Ctrl-Z, we must use waitpid(2) instead of wait(2)
+            // wait(&status);
+            waitpid(pid, &status, WUNTRACED);
+
+            tcsetpgrp(STDIN_FILENO, pgid);
+            return status;
+        }
+        return 0;
     }
 
     virtual std::any visitGroupBrace(a4shParser::GroupBraceContext *ctx) override {
